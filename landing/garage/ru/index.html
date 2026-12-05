@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+  // Apply the saved (or OS-preferred) theme before first paint, the same key as the rest of the site.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("ecm-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<title>Tapalog Garage: найдите любую коробку в гараже</title>
+<meta name="description" content="Ищите вещи в гараже, подвале или кладовке: QR-этикетки на коробках, поиск с телефона, нужная коробка на плане и в 3D. Данные хранятся на вашем компьютере." />
+<link rel="canonical" href="https://tapalog.com/garage/ru/" />
+<link rel="alternate" hreflang="en" href="https://tapalog.com/garage/" />
+<link rel="alternate" hreflang="ru" href="https://tapalog.com/garage/ru/" />
+<link rel="alternate" hreflang="es" href="https://tapalog.com/garage/es/" />
+<link rel="alternate" hreflang="x-default" href="https://tapalog.com/garage/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Tapalog Garage: найдите любую коробку в гараже" />
+<meta property="og:description" content="Ищите вещи в гараже, подвале или кладовке: QR-этикетки на коробках, поиск с телефона, нужная коробка на плане и в 3D. Данные хранятся на вашем компьютере." />
+<meta property="og:url" content="https://tapalog.com/garage/ru/" />
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fff; --text: #1a1a1a; --text-2: #444; --muted: #666; --faint: #888;
+    --border: #d0d5dd; --link: #2563eb; --brand: #167786; --brand-text: #fff;
+    --shot-border: #d0d5dd;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #14161b; --text: #e5e7eb; --text-2: #c4c9d2; --muted: #9aa1ac; --faint: #7d8590;
+    --border: #3a3f4b; --link: #60a5fa; --brand: #1f8a9a; --brand-text: #fff;
+    --shot-border: #3a3f4b;
+  }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    max-width: 880px; margin: 2rem auto 4rem; padding: 0 1.5rem;
+    line-height: 1.6; color: var(--text); background: var(--bg);
+  }
+  a { color: var(--link); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .langs a[aria-current] { color: var(--text); font-weight: 600; text-decoration: none; }
+  .theme-toggle {
+    font: inherit; font-size: 0.9rem; color: var(--text); background: var(--bg);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 0.35rem 0.9rem; min-height: 40px; cursor: pointer;
+  }
+  header { margin: 3rem 0 2rem; }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+  .lead { font-size: 1.2rem; color: var(--text-2); margin: 0 0 1.5rem; max-width: 40em; }
+  .cta {
+    display: inline-block; background: var(--brand); color: var(--brand-text);
+    font-weight: 600; text-decoration: none; padding: 0.75rem 1.4rem; border-radius: 10px;
+  }
+  .cta:hover { filter: brightness(1.1); }
+  .note { color: var(--muted); font-size: 0.95rem; margin: 0.6rem 0 0; }
+  figure { margin: 2rem 0; }
+  figure img {
+    display: block; width: 100%; height: auto; border: 1px solid var(--shot-border);
+    border-radius: 10px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  }
+  figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; }
+  h2 { margin: 3.5rem 0 0.75rem; font-size: 1.5rem; }
+  ol.steps { padding-left: 1.4rem; }
+  ol.steps li { margin: 0.5rem 0; padding-left: 0.3rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .pair figure { margin: 1.5rem 0 0; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } h1 { font-size: 1.9rem; } }
+  ul li { margin: 0.4rem 0; }
+  footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--faint); }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="../../">← Tapalog</a>
+    <span class="langs"><a href="../" lang="en">English</a> · <a href="../ru/" lang="ru" aria-current="page">Русский</a> · <a href="../es/" lang="es">Español</a></span>
+    <button type="button" class="theme-toggle" id="theme-toggle" data-dark="🌙 Тёмная" data-light="☀️ Светлая"></button>
+  </div>
+
+  <header>
+    <h1>Tapalog Garage</h1>
+    <p class="lead">Ищите вещи в гараже, подвале или кладовке по названию. Tapalog Garage найдёт нужную коробку и покажет её на плане помещения и в 3D.</p>
+    <a class="cta" href="https://apps.microsoft.com/detail/9NFG7M9PFNP8?hl=ru-RU">Скачать в Microsoft Store</a>
+    <p class="note">Windows 10 и 11 · 60 дней бесплатно, потом разовая покупка</p>
+  </header>
+
+  <figure><img src="../img/ru-search3d.webp" width="1280" height="920" alt="Результат поиска в 3D: стрелка указывает на найденную коробку на стеллаже, а коробка сверху отмечена «Сначала убрать»."></figure>
+
+  <h2>Как это работает</h2>
+  <ol class="steps">
+    <li>Распечатайте лист QR-этикеток на обычной бумаге формата US Letter или на листах этикеток, совместимых с Avery 5160, 5260 и 15509.</li>
+    <li>Наклейте этикетку на коробку и отсканируйте её камерой телефона. Дайте коробке название, перечислите, что в ней лежит, и добавьте фото.</li>
+    <li>Нарисуйте план помещения: стеллажи, полки, зоны на полу, двери, ворота и окна. Расставьте коробки по местам.</li>
+    <li>Введите название вещи. Нужная коробка подсветится на плане и в 3D, и на неё укажет стрелка. Если сначала нужно переставить другие коробки, программа их отметит.</li>
+  </ol>
+  <div class="pair">
+    <figure><img src="../img/ru-plan.webp" width="1280" height="920" alt="План гаража: стеллажи A, B и C, зона на полу, ворота, дверь и окно. Найденная коробка подсвечена." loading="lazy"></figure>
+    <figure><img src="../img/ru-box.webp" width="960" height="1000" alt="Страница коробки: фото, где она стоит и что в ней лежит." loading="lazy"></figure>
+  </div>
+
+  <h2>На телефоне — без приложения</h2>
+  <p>Телефон открывает гараж в браузере по домашнему Wi-Fi. Подключите его один раз по QR-коду с экрана компьютера, и прямо в гараже ищите вещи, открывайте коробки и смотрите на стеллаж в 3D.</p>
+  <figure><img src="../img/ru-phones.webp" width="1280" height="720" alt="Три экрана телефона: поиск, страница коробки и стеллаж в 3D." loading="lazy"></figure>
+
+  <h2>Пройдитесь по гаражу в 3D</h2>
+  <p>Осмотрите помещение сверху или пройдитесь по нему на уровне глаз — на компьютере и на телефоне.</p>
+  <figure><img src="../img/ru-walk.webp" width="1280" height="920" alt="Гараж в 3D на уровне глаз: стеллажи с цветными коробками, окно и дверь." loading="lazy"></figure>
+
+  <h2>Данные остаются на вашем компьютере</h2>
+  <p>Всё хранится на вашем компьютере с Windows: регистрироваться в Tapalog и подключать облако не нужно. Телефон соединяется с компьютером по домашней сети. Интернет понадобится только при первом подключении телефона по QR-коду. Раз в день программа сохраняет резервную копию в выбранную вами папку. <a href="../privacy#ru">Политика конфиденциальности</a>.</p>
+
+  <h2>Ещё</h2>
+  <ul>
+    <li>Поиск учитывает разные формы слов. Он найдёт нужную коробку, даже если вы опечатались или забыли сменить раскладку. Для чтения этикеток подойдёт USB- или Bluetooth-сканер QR-кодов.</li>
+    <li>В режиме «Работать с полкой» сканируйте коробки по очереди: программа отметит те, что уже на месте, и поставит на полку остальные.</li>
+    <li>В Журнале видно, что изменилось, когда и с какого устройства.</li>
+    <li>На каждой странице есть пошаговые подсказки. Интерфейс на русском, английском и испанском, размеры в сантиметрах или в футах и дюймах.</li>
+  </ul>
+
+  <h2>60 дней бесплатно</h2>
+  <p>Первые 60 дней все функции доступны бесплатно. После пробного периода вы по-прежнему сможете просматривать содержимое коробок, искать вещи, пользоваться планом и 3D, делать резервные копии. Чтобы добавлять коробки, менять их содержимое или переставлять их, купите полную версию в Microsoft Store. Оплата разовая.</p>
+  <p><a class="cta" href="https://apps.microsoft.com/detail/9NFG7M9PFNP8?hl=ru-RU">Скачать в Microsoft Store</a></p>
+
+  <h2>Что нужно</h2>
+  <ul>
+    <li>Компьютер с Windows 10 или 11.</li>
+    <li>Для работы с телефона: компьютер включён, Tapalog Garage запущен, телефон подключён по Wi-Fi к той же домашней сети.</li>
+    <li>Для этикеток: принтер и бумага формата US Letter или совместимые листы этикеток.</li>
+  </ul>
+
+  <h2>Вопросы</h2>
+  <p>Пишите на <a href="mailto:support@tapalog.com">support@tapalog.com</a>.</p>
+
+  <footer>
+    <a href="../privacy#ru">Политика конфиденциальности</a> · <a href="../../">Tapalog</a> · © 2026 Alexander Kotov
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      function label() { btn.textContent = root.dataset.theme === "dark" ? btn.dataset.light : btn.dataset.dark; }
+      btn.addEventListener("click", function () {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem("ecm-theme", root.dataset.theme); } catch (e) {}
+        label();
+      });
+      label();
+    })();
+  </script>
+</body>
+</html>
