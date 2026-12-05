@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+  // Apply the saved (or OS-preferred) theme before first paint, the same key as the rest of the site.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("ecm-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<title>Tapalog Garage: encuentra cualquier caja en tu garaje</title>
+<meta name="description" content="Encuentra lo que guardaste en tu garaje, sótano o cuarto de almacenamiento: etiquetas QR en las cajas, búsqueda desde el teléfono y la caja en el plano y en 3D. Tu inventario se guarda en tu computadora." />
+<link rel="canonical" href="https://tapalog.com/garage/es/" />
+<link rel="alternate" hreflang="en" href="https://tapalog.com/garage/" />
+<link rel="alternate" hreflang="ru" href="https://tapalog.com/garage/ru/" />
+<link rel="alternate" hreflang="es" href="https://tapalog.com/garage/es/" />
+<link rel="alternate" hreflang="x-default" href="https://tapalog.com/garage/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Tapalog Garage: encuentra cualquier caja en tu garaje" />
+<meta property="og:description" content="Encuentra lo que guardaste en tu garaje, sótano o cuarto de almacenamiento: etiquetas QR en las cajas, búsqueda desde el teléfono y la caja en el plano y en 3D. Tu inventario se guarda en tu computadora." />
+<meta property="og:url" content="https://tapalog.com/garage/es/" />
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fff; --text: #1a1a1a; --text-2: #444; --muted: #666; --faint: #888;
+    --border: #d0d5dd; --link: #2563eb; --brand: #167786; --brand-text: #fff;
+    --shot-border: #d0d5dd;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #14161b; --text: #e5e7eb; --text-2: #c4c9d2; --muted: #9aa1ac; --faint: #7d8590;
+    --border: #3a3f4b; --link: #60a5fa; --brand: #1f8a9a; --brand-text: #fff;
+    --shot-border: #3a3f4b;
+  }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    max-width: 880px; margin: 2rem auto 4rem; padding: 0 1.5rem;
+    line-height: 1.6; color: var(--text); background: var(--bg);
+  }
+  a { color: var(--link); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .langs a[aria-current] { color: var(--text); font-weight: 600; text-decoration: none; }
+  .theme-toggle {
+    font: inherit; font-size: 0.9rem; color: var(--text); background: var(--bg);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 0.35rem 0.9rem; min-height: 40px; cursor: pointer;
+  }
+  header { margin: 3rem 0 2rem; }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+  .lead { font-size: 1.2rem; color: var(--text-2); margin: 0 0 1.5rem; max-width: 40em; }
+  .cta {
+    display: inline-block; background: var(--brand); color: var(--brand-text);
+    font-weight: 600; text-decoration: none; padding: 0.75rem 1.4rem; border-radius: 10px;
+  }
+  .cta:hover { filter: brightness(1.1); }
+  .note { color: var(--muted); font-size: 0.95rem; margin: 0.6rem 0 0; }
+  figure { margin: 2rem 0; }
+  figure img {
+    display: block; width: 100%; height: auto; border: 1px solid var(--shot-border);
+    border-radius: 10px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  }
+  figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; }
+  h2 { margin: 3.5rem 0 0.75rem; font-size: 1.5rem; }
+  ol.steps { padding-left: 1.4rem; }
+  ol.steps li { margin: 0.5rem 0; padding-left: 0.3rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .pair figure { margin: 1.5rem 0 0; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } h1 { font-size: 1.9rem; } }
+  ul li { margin: 0.4rem 0; }
+  footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--faint); }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="../../">← Tapalog</a>
+    <span class="langs"><a href="../" lang="en">English</a> · <a href="../ru/" lang="ru">Русский</a> · <a href="../es/" lang="es" aria-current="page">Español</a></span>
+    <button type="button" class="theme-toggle" id="theme-toggle" data-dark="🌙 Oscuro" data-light="☀️ Claro"></button>
+  </div>
+
+  <header>
+    <h1>Tapalog Garage</h1>
+    <p class="lead">Encuentra lo que guardaste en tu garaje, sótano o cuarto de almacenamiento. Busca una cosa por su nombre y Tapalog Garage te muestra en qué caja está. Ubica la caja en el plano del cuarto o en la vista 3D.</p>
+    <a class="cta" href="https://apps.microsoft.com/detail/9NFG7M9PFNP8?hl=es-MX">Obtenlo en Microsoft Store</a>
+    <p class="note">Windows 10 y 11 · 60 días gratis y después un solo pago</p>
+  </header>
+
+  <figure><img src="../img/es-search3d.webp" width="1280" height="920" alt="Resultado de búsqueda en 3D: una flecha señala la caja encontrada en un estante, y la caja de encima está marcada para quitarla primero."></figure>
+
+  <h2>Cómo funciona</h2>
+  <ol class="steps">
+    <li>Imprime una hoja de etiquetas QR en papel tamaño carta o en hojas de etiquetas compatibles con Avery 5160, 5260 y 15509.</li>
+    <li>Pega una etiqueta en una caja y escanéala con la cámara del teléfono. Ponle un nombre, anota qué hay dentro y toma fotos.</li>
+    <li>Dibuja el plano del cuarto con estantes, repisas, zonas del piso, puertas, portones y ventanas. Coloca cada caja en su lugar.</li>
+    <li>Busca por el nombre de algo que guardaste. La caja se resalta en el plano y en 3D, y una flecha señala dónde está. Se marcan las cajas que tendrías que mover primero.</li>
+  </ol>
+  <div class="pair">
+    <figure><img src="../img/es-plan.webp" width="1280" height="920" alt="El plano del garaje: estantes A, B y C, una zona del piso, un portón, una puerta y una ventana. La caja encontrada está resaltada." loading="lazy"></figure>
+    <figure><img src="../img/es-box.webp" width="960" height="1000" alt="La página de una caja: su foto, dónde está y qué hay dentro." loading="lazy"></figure>
+  </div>
+
+  <h2>En el teléfono, sin instalar una app</h2>
+  <p>El teléfono abre tu garaje en el navegador por el Wi-Fi de tu casa. Conéctalo una vez escaneando el código QR que aparece en la computadora. Luego, desde el garaje mismo, busca, abre la página de una caja o mira el estante en 3D.</p>
+  <figure><img src="../img/es-phones.webp" width="1280" height="720" alt="Tres pantallas de teléfono: la búsqueda, la página de una caja y el estante en 3D." loading="lazy"></figure>
+
+  <h2>Recorre tu garaje en 3D</h2>
+  <p>Mira el cuarto desde arriba o recórrelo a la altura de los ojos, desde la computadora o el teléfono.</p>
+  <figure><img src="../img/es-walk.webp" width="1280" height="920" alt="El garaje en 3D a la altura de los ojos: estantes con cajas de colores, una ventana y una puerta." loading="lazy"></figure>
+
+  <h2>Tu inventario se queda en tu computadora</h2>
+  <p>Todo se guarda en tu computadora con Windows: sin cuenta de Tapalog y sin guardar nada en la nube. El teléfono se conecta a la computadora por tu red local. Solo necesitas internet para conectar un teléfono por primera vez con el código QR. Cada día se guarda una copia de seguridad en la carpeta que elijas. <a href="../privacy#es">Política de privacidad</a>.</p>
+
+  <h2>Además</h2>
+  <ul>
+    <li>La búsqueda reconoce variantes de una palabra y tolera algunos errores de escritura o de distribución del teclado. También puedes usar un lector de códigos QR por USB o Bluetooth.</li>
+    <li>Usa «Trabajar con» en una repisa para escanear las cajas una por una y comprobar cuáles están ahí o colocarlas en esa repisa.</li>
+    <li>Consulta el Historial para ver qué cambió, desde qué dispositivo y cuándo.</li>
+    <li>Guías paso a paso en cada página. Interfaz en español, inglés y ruso. Medidas en centímetros o en pies y pulgadas.</li>
+  </ul>
+
+  <h2>Pruébalo gratis 60 días</h2>
+  <p>Prueba gratis la versión completa durante 60 días. Al terminar, puedes seguir consultando y buscando en tu inventario, ver el plano y la vista 3D y hacer copias de seguridad. Para editar el inventario o cambiar la ubicación de las cajas, compra la versión completa en Microsoft Store con un solo pago.</p>
+  <p><a class="cta" href="https://apps.microsoft.com/detail/9NFG7M9PFNP8?hl=es-MX">Obtenlo en Microsoft Store</a></p>
+
+  <h2>Qué necesitas</h2>
+  <ul>
+    <li>Una computadora con Windows 10 u 11.</li>
+    <li>Para usarlo desde el teléfono: la computadora encendida, Tapalog Garage en ejecución y el teléfono conectado por Wi-Fi a la misma red local.</li>
+    <li>Para las etiquetas: una impresora y papel tamaño carta u hojas de etiquetas compatibles.</li>
+  </ul>
+
+  <h2>Preguntas</h2>
+  <p>Escríbenos a <a href="mailto:support@tapalog.com">support@tapalog.com</a>.</p>
+
+  <footer>
+    <a href="../privacy#es">Política de privacidad</a> · <a href="../../">Tapalog</a> · © 2026 Alexander Kotov
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      function label() { btn.textContent = root.dataset.theme === "dark" ? btn.dataset.light : btn.dataset.dark; }
+      btn.addEventListener("click", function () {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem("ecm-theme", root.dataset.theme); } catch (e) {}
+        label();
+      });
+      label();
+    })();
+  </script>
+</body>
+</html>

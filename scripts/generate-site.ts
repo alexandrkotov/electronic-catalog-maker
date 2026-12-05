@@ -206,6 +206,8 @@ if (problems) process.exit(1);
 const HTML_PAGES = PAGES.filter((p) => p.endsWith(".html"));
 // Pages that exist in one language only: the hand-written privacy page and the apps themselves.
 const SINGLE_PAGES = ["privacy.html", "editor/", "viewer/", "composer/", "map-composer/"];
+// Tapalog Garage's hand-written pages (landing/garage/): each language its own page.
+const GARAGE_PAGES = ["garage/", "garage/ru/", "garage/es/", "garage/privacy"];
 
 function sitemap(): string {
   const entries: string[] = [];
@@ -216,7 +218,7 @@ function sitemap(): string {
     ].join("\n");
     for (const lang of Object.keys(LANGS)) entries.push(`  <url>\n    <loc>${pageUrl(lang, page)}</loc>\n${alternates}\n  </url>`);
   }
-  for (const page of SINGLE_PAGES) entries.push(`  <url>\n    <loc>${SITE_ORIGIN}/${page}</loc>\n  </url>`);
+  for (const page of [...SINGLE_PAGES, ...GARAGE_PAGES]) entries.push(`  <url>\n    <loc>${SITE_ORIGIN}/${page}</loc>\n  </url>`);
   return [
     `<?xml version="1.0" encoding="UTF-8"?>`,
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">`,
