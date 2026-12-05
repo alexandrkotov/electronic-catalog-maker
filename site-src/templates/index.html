@@ -363,6 +363,7 @@
     <div class="card-row use-cases">
       <div class="card"><h3>{{index.who.furniture.title}}</h3><p>{{index.who.furniture.text}} <a href="{{@base}}viewer/?src=..%2Fdemo%2Fliving-room.ecatm{{@a}}">{{index.who.furniture.link}}</a> · <a href="{{@base}}composer/{{@q}}">{{index.who.furniture.composer}}</a></p></div>
       <div class="card"><h3>{{index.who.parts.title}}</h3><p>{{index.who.parts.text}} <a href="{{@base}}viewer/?src=..%2Fdemo%2Fauto-spare-parts.ecatm{{@a}}">{{index.who.parts.link}}</a></p></div>
+      <div class="card"><h3>{{index.who.garage.title}}</h3><p>{{index.who.garage.text}} <a href="{{@base}}{{index.who.garage.path}}">{{index.who.garage.link}}</a></p></div>
       <div class="card"><h3>{{index.who.protected.title}}</h3><p>{{index.who.protected.text}} <a href="{{@base}}viewer/?src=..%2Fdemo%2Fdiy-stool-{{@demoLang}}.ecatm{{@a}}">{{index.who.protected.link}}</a></p></div>
       <div class="card"><h3>{{index.who.teaching.title}}</h3><p>{{index.who.teaching.text}}</p></div>
       <div class="card"><h3>{{index.who.fitness.title}}</h3><p>{{index.who.fitness.text}} <a href="{{@base}}viewer/?src=..%2Fdemo%2Ffitness-{{@demoLang}}.ecatm{{@a}}">{{index.who.fitness.link}}</a></p></div>
@@ -625,7 +626,7 @@
   <footer>
     <a href="{url_github}">{{common.footer.source}}</a>
     {{common.footer.note}}
-    <div><a href="{{@base}}privacy.html">{{common.footer.privacy}}</a> · <a href="{url_play}">{{common.footer.games}}</a></div>
+    <div><a href="{{@base}}privacy.html">{{common.footer.privacy}}</a> · <a href="{url_play}">{{common.footer.games}}</a> · <a href="{{@base}}{{index.who.garage.path}}">{{common.footer.garage}}</a></div>
     <div class="built-by">
       {{common.footer.builtBy}}
     </div>
