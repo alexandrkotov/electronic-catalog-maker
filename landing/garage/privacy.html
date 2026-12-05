@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+  // Apply the saved (or OS-preferred) theme before first paint — no light flash.
+  // Same key/values as the Editor and Viewer (packages/shared/src/theme.ts),
+  // so one choice carries across the whole site.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("ecm-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="canonical" href="https://tapalog.com/garage/privacy" />
+<title>Privacy Policy — Tapalog Garage</title>
+<meta name="description" content="Privacy policy of Tapalog Garage: your garage stays on your own computer; no account, no cloud, no analytics." />
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fff; --text: #1a1a1a; --text-2: #444; --muted: #666; --faint: #888;
+    --border: #d0d5dd; --link: #2563eb;
+    --tile-bg: #f6f8fe; --tile-border: #dbe3fb;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #14161b; --text: #e5e7eb; --text-2: #c4c9d2; --muted: #9aa1ac; --faint: #7d8590;
+    --border: #3a3f4b; --link: #60a5fa;
+    --tile-bg: #1c2233; --tile-border: #2b3550;
+  }
+  .theme-toggle {
+    font: inherit; font-size: 0.9rem;
+    color: var(--text); background: var(--bg);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 0.35rem 0.9rem; min-height: 40px; cursor: pointer;
+  }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  /* Same light-only, no-color-scheme approach as landing/index.html — see
+     that file's comment for why. */
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    max-width: 640px;
+    margin: 4rem auto;
+    padding: 0 1.5rem;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+  }
+  h1 { margin-bottom: 0.25rem; }
+  p.tagline { color: var(--muted); margin-top: 0; }
+  h2 { margin-top: 2rem; font-size: 1.15rem; }
+  a { color: var(--link); }
+  footer {
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    color: var(--faint);
+  }
+  footer a { color: inherit; }
+  p.langs { margin: 1.5rem 0 0; }
+  section + section { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+  <div class="topbar"><a href="../">← Tapalog</a><button type="button" class="theme-toggle" id="theme-toggle"></button></div>
+  <p class="langs"><a href="#en" lang="en">English</a> · <a href="#ru" lang="ru">Русский</a> · <a href="#es" lang="es">Español</a></p>
+
+  <section id="en" lang="en">
+  <h1>Privacy Policy</h1>
+  <p class="tagline">Tapalog Garage</p>
+
+  <p>Short version: Tapalog Garage keeps your garage on your own computer.
+  There is no account, no cloud, no analytics and no advertising, and the
+  program sends nothing about you or your things to us or to anyone else.</p>
+
+  <h2>What the program keeps, and where</h2>
+  <p>The program runs on your computer and keeps everything in a folder
+  there: your rooms, racks and boxes, labels, notes, photos, the list of
+  devices connected to it and its own log. On Windows the folder is
+  <code>%LOCALAPPDATA%\TapalogGarage</code> (or a folder named
+  <code>data</code> next to the program). Backups are written only to the
+  folder you choose.</p>
+  <p>The folder stays when you uninstall the program, so a new version
+  finds your garage again. To remove everything, delete that folder and
+  your backups.</p>
+
+  <h2>Phones and other devices</h2>
+  <p>Phones open the program over your home Wi-Fi, straight from your
+  computer: boxes, photos and searches never pass through our servers. A
+  device is connected by scanning a QR code on the computer; the program
+  then remembers it with a cookie in that device's browser. To find the
+  computer, the program announces its name on your home network.</p>
+  <p>A photo taken on a phone is sent to your computer only. Its location
+  and other camera data (EXIF) are removed when the program saves it.</p>
+
+  <h2>QR labels and garage.tapalog.com</h2>
+  <p>The QR code on a label is a link to <code>garage.tapalog.com</code>.
+  Scanning it opens a small static page that sends the phone on to your
+  computer at home; the page remembers your computer's home-network
+  address in the phone's browser. The box code is written after
+  <code>#</code> in the link, and browsers never send that part to a
+  server: the page's host sees an ordinary page request (IP address and
+  browser type, as any website does), but not which box you scanned. The
+  page has no analytics and sets no tracking cookies. It is served through
+  <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.</p>
+
+  <h2>The internet</h2>
+  <p>The program itself doesn't connect to the internet: no update checks,
+  no crash reports, no usage statistics.</p>
+  <p>The Microsoft Store version asks Windows whether the program has been
+  bought, to count its trial period, and buying goes through the Microsoft
+  Store. Payment and your Microsoft account are handled by Microsoft under
+  the <a href="https://privacy.microsoft.com/privacystatement">Microsoft
+  Privacy Statement</a>; we get no payment details, only Microsoft's sales
+  reports.</p>
+
+  <h2>Children</h2>
+  <p>The program is made for adults organising their own storage and
+  doesn't collect information from anyone, children included.</p>
+
+  <h2>Changes and contact</h2>
+  <p>If this ever changes, this page will be updated first. Questions:
+  <a href="mailto:support@tapalog.com">support@tapalog.com</a>.</p>
+  </section>
+
+  <section id="ru" lang="ru">
+  <h1>Политика конфиденциальности</h1>
+  <p class="tagline">Tapalog Garage</p>
+
+  <p>Коротко: Tapalog Garage хранит ваш гараж на вашем же компьютере. Нет
+  учётных записей, облака, аналитики и рекламы, и программа не отправляет
+  ни нам, ни кому-либо ещё ничего о вас и ваших вещах.</p>
+
+  <h2>Что программа хранит и где</h2>
+  <p>Программа работает на вашем компьютере и хранит всё в папке на нём:
+  помещения, стеллажи и коробки, этикетки, заметки, фотографии, список
+  подключённых устройств и свой журнал. В Windows это папка
+  <code>%LOCALAPPDATA%\TapalogGarage</code> (или папка <code>data</code>
+  рядом с программой). Резервные копии записываются только в папку,
+  которую выберете вы.</p>
+  <p>При удалении программы папка остаётся, и новая версия снова найдёт
+  ваш гараж. Чтобы удалить всё, удалите эту папку и резервные копии.</p>
+
+  <h2>Телефоны и другие устройства</h2>
+  <p>Телефоны открывают программу по домашнему Wi-Fi прямо с вашего
+  компьютера: коробки, фотографии и поиск не проходят через наши серверы.
+  Устройство подключается по QR-коду на компьютере, после этого программа
+  узнаёт его по cookie в браузере этого устройства. Чтобы телефоны нашли
+  компьютер, программа сообщает своё имя в домашней сети.</p>
+  <p>Фотография с телефона отправляется только на ваш компьютер. При
+  сохранении программа удаляет из неё координаты и другие данные камеры
+  (EXIF).</p>
+
+  <h2>QR-этикетки и garage.tapalog.com</h2>
+  <p>QR-код на этикетке — это ссылка на <code>garage.tapalog.com</code>.
+  По ней открывается маленькая статическая страница, которая переводит
+  телефон на ваш домашний компьютер; адрес компьютера в домашней сети она
+  запоминает в браузере телефона. Код коробки стоит в ссылке после
+  <code>#</code>, а эту часть браузеры серверу не отправляют: сервер
+  видит обычный запрос страницы (IP-адрес и тип браузера, как любой
+  сайт), но не знает, какую коробку вы открыли. На странице нет аналитики
+  и следящих cookie. Её раздаёт
+  <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.</p>
+
+  <h2>Интернет</h2>
+  <p>Сама программа в интернет не выходит: не проверяет обновления, не
+  отправляет отчёты об ошибках и статистику.</p>
+  <p>Версия из Microsoft Store спрашивает у Windows, куплена ли программа,
+  чтобы отсчитать пробный период, а покупка проходит через Microsoft
+  Store. Оплатой и вашей учётной записью Microsoft занимается Microsoft по
+  своему <a href="https://privacy.microsoft.com/privacystatement">заявлению
+  о конфиденциальности</a>; платёжных данных мы не получаем, только отчёты
+  Microsoft о продажах.</p>
+
+  <h2>Дети</h2>
+  <p>Программа сделана для взрослых, которые наводят порядок в своём
+  хранилище, и ни у кого, включая детей, сведений не собирает.</p>
+
+  <h2>Изменения и связь</h2>
+  <p>Если что-то изменится, сначала будет обновлена эта страница.
+  Вопросы: <a href="mailto:support@tapalog.com">support@tapalog.com</a>.</p>
+  </section>
+
+  <section id="es" lang="es">
+  <h1>Política de privacidad</h1>
+  <p class="tagline">Tapalog Garage</p>
+
+  <p>En resumen: Tapalog Garage guarda tu garaje en tu propia computadora.
+  No hay cuentas, nube, analíticas ni publicidad, y el programa no nos
+  envía nada sobre ti ni sobre tus cosas, ni a nosotros ni a nadie más.</p>
+
+  <h2>Qué guarda el programa y dónde</h2>
+  <p>El programa funciona en tu computadora y guarda todo en una carpeta
+  allí: tus espacios, estantes y cajas, etiquetas, notas, fotos, la lista
+  de dispositivos conectados y su propio registro. En Windows la carpeta es
+  <code>%LOCALAPPDATA%\TapalogGarage</code> (o una carpeta llamada
+  <code>data</code> junto al programa). Las copias de seguridad se guardan
+  solo en la carpeta que tú elijas.</p>
+  <p>La carpeta se conserva al desinstalar el programa, así una versión
+  nueva vuelve a encontrar tu garaje. Para borrarlo todo, elimina esa
+  carpeta y tus copias de seguridad.</p>
+
+  <h2>Teléfonos y otros dispositivos</h2>
+  <p>Los teléfonos abren el programa por el Wi-Fi de tu casa, directamente
+  desde tu computadora: las cajas, las fotos y las búsquedas nunca pasan
+  por nuestros servidores. Un dispositivo se conecta escaneando un código
+  QR en la computadora; después el programa lo reconoce con una cookie en
+  el navegador de ese dispositivo. Para que los teléfonos encuentren la
+  computadora, el programa anuncia su nombre en tu red doméstica.</p>
+  <p>Una foto tomada con el teléfono se envía solo a tu computadora. Al
+  guardarla, el programa le quita la ubicación y los demás datos de la
+  cámara (EXIF).</p>
+
+  <h2>Etiquetas QR y garage.tapalog.com</h2>
+  <p>El código QR de una etiqueta es un enlace a
+  <code>garage.tapalog.com</code>. Al escanearlo se abre una pequeña página
+  estática que lleva el teléfono a tu computadora en casa; la página
+  recuerda la dirección de tu computadora en la red doméstica en el
+  navegador del teléfono. El código de la caja va después de
+  <code>#</code> en el enlace, y los navegadores nunca envían esa parte al
+  servidor: el servidor ve una solicitud de página común (dirección IP y
+  tipo de navegador, como cualquier sitio web), pero no qué caja
+  escaneaste. La página no tiene analíticas ni cookies de seguimiento. Se
+  sirve a través de
+  <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.</p>
+
+  <h2>Internet</h2>
+  <p>El programa en sí no se conecta a internet: no busca actualizaciones,
+  no envía informes de errores ni estadísticas de uso.</p>
+  <p>La versión de Microsoft Store le pregunta a Windows si el programa ya
+  se compró, para contar el periodo de prueba, y la compra se hace en
+  Microsoft Store. Microsoft se encarga del pago y de tu cuenta Microsoft
+  según su <a href="https://privacy.microsoft.com/privacystatement">declaración
+  de privacidad</a>; nosotros no recibimos datos de pago, solo los informes
+  de ventas de Microsoft.</p>
+
+  <h2>Menores</h2>
+  <p>El programa está hecho para adultos que organizan su propio espacio de
+  guardado y no recopila información de nadie, menores incluidos.</p>
+
+  <h2>Cambios y contacto</h2>
+  <p>Si algo cambia, primero se actualizará esta página. Preguntas:
+  <a href="mailto:support@tapalog.com">support@tapalog.com</a>.</p>
+  </section>
+
+  <footer>
+    <a href="../">Tapalog</a>
+    <div>Last updated: December 5, 2026.</div>
+  </footer>
+  <script>
+    // Theme toggle (same behavior as the landing page). If an embedded viewer
+    // is on the page it follows the toggle, and the page follows its own button.
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      function label() { btn.textContent = root.dataset.theme === "dark" ? "☀️ Light" : "🌙 Dark"; }
+      function setTheme(t, store) {
+        root.dataset.theme = t;
+        document.querySelectorAll("ecm-viewer").forEach(function (w) { if (w.dataset.theme !== t) w.dataset.theme = t; });
+        if (store) { try { localStorage.setItem("ecm-theme", t); } catch (e) {} }
+        label();
+      }
+      btn.addEventListener("click", function () { setTheme(root.dataset.theme === "dark" ? "light" : "dark", true); });
+      label();
+      document.querySelectorAll("ecm-viewer").forEach(function (w) {
+        if (w.dataset.theme !== root.dataset.theme) w.dataset.theme = root.dataset.theme;
+        new MutationObserver(function () {
+          var t = w.dataset.theme;
+          if ((t === "light" || t === "dark") && t !== root.dataset.theme) setTheme(t, false);
+        }).observe(w, { attributes: true, attributeFilter: ["data-theme"] });
+      });
+    })();
+  </script>
+</body>
+</html>

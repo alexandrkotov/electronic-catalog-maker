@@ -25,6 +25,9 @@ mkdir -p site
 cp landing/index.html site/index.html
 cp landing/schools.html site/schools.html
 cp landing/privacy.html site/privacy.html
+# Tapalog Garage (its Microsoft Store listing links here)
+mkdir -p site/garage
+cp landing/garage/privacy.html site/garage/privacy.html
 cp landing/toolset.svg site/toolset.svg
 cp landing/catalog-types.svg site/catalog-types.svg
 # Translated copies of the landing/schools pages (generated and committed — see site-src/README.md).
