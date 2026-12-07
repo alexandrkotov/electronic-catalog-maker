@@ -2976,6 +2976,8 @@ export function mountViewer(options: MountViewerOptions): ViewerController {
                 ? `<p class="hint">${escapeHtml(statusMessage || t("images.loading"))}</p>`
                 : `<p class="hint">${t("images.empty", {
                     ext: CATALOG_FILE_EXTENSION,
+                    open: te("toolbar.open"),
+                    remote: te("toolbar.openRemote"),
                     demos: DEMO_CATALOGS.map(
                       (d, i) => `<a href="#" class="open-demo-link" data-demo="${i}">${te(d.labelKey)}</a>`,
                     ).join(t("list.separator")),

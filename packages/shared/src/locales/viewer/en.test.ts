@@ -5,9 +5,12 @@ import en from "./en.json";
 import { VIEWER_LOCALES, viewerMessages } from "./index.js";
 
 // Every string literal shaped like a dictionary key ("toolbar.open") in the
-// engine. Plural/mode suffixes live in the dictionary only, so compare on
+// engine and in the standalone viewer's own page script (the "In garage"
+// notice). Plural/mode suffixes live in the dictionary only, so compare on
 // the bare group name.
-const source = readFileSync(new URL("../../viewerEngine.ts", import.meta.url), "utf8");
+const source = ["../../viewerEngine.ts", "../../../../viewer/src/main.ts"]
+  .map((f) => readFileSync(new URL(f, import.meta.url), "utf8"))
+  .join("\n");
 const usedKeys = new Set(
   [...source.matchAll(/"([a-zA-Z]+(?:\.[A-Za-z]+)+)"/g)].map((m) => m[1] as string)
     .filter((k) => !/\.(js|ts|json)$/.test(k)), // module specifiers
