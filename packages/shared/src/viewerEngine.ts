@@ -35,6 +35,7 @@ import { createTranslator, matchLocale, type MessageParams, type Translate } fro
 import { VIEWER_LOCALES, VIEWER_LOCALE_NAMES, viewerMessages } from "./locales/viewer/index.js";
 import { bookmarksStorageKey, localBookmarkStore, type Bookmark, type BookmarkStore } from "./bookmarks.js";
 import { CALLOUT_KEY, calloutOf, groupCalloutRows, markerUrlFor } from "./callout.js";
+import { garageFindUrl } from "./garageLink.js";
 import { BUY_VARIANTS_KEY, catalogHasAnyBuyTarget, expandVariantRows, parseBuyVariants, variantCartKey } from "./buyVariants.js";
 import { buildCartCheckoutUrl, cartStorageKey, catalogHasAnyBuyUrl, loadPersistedCart, parseCartItemId, savePersistedCart } from "./cart.js";
 import { DEFAULT_PDF_EXPORT_OPTIONS, suggestedQrSize, type DiagramPageMode, type PdfContent, type PdfExportOptions, type QrPlacement, type QrSize } from "./pdfExportOptions.js";
@@ -344,6 +345,12 @@ export interface MountViewerOptions {
    */
   showcaseCart?: boolean;
   /**
+   * "In garage" buttons next to Buy, for rows with a part number: they open
+   * Tapalog Garage's search for it (see garageLink.ts). The standalone viewer
+   * turns this on when the visitor asked for it with ?garage=on. Default false.
+   */
+  garageButtons?: boolean;
+  /**
    * Offers the "Area" tool next to the zoom buttons: the visitor drags a
    * rectangle on the image, it stays highlighted (the rest slightly dimmed)
    * through zooming and scrolling, becomes part of the view (`region`, see
@@ -472,6 +479,7 @@ export function mountViewer(options: MountViewerOptions): ViewerController {
   const themeTarget = options.themeTarget ?? document.documentElement;
   const exportPdf = options.exportPdf;
   const showcaseCart = mode === "showcase" && options.showcaseCart === true;
+  const garageButtons = options.garageButtons === true;
   const regionSelectOn = options.regionSelect ?? readerMode;
 
   /** Reports to the host (options.onEvent); false when it cancelled a cancelable event. A throwing host never breaks the viewer. */
@@ -3382,7 +3390,7 @@ export function mountViewer(options: MountViewerOptions): ViewerController {
               .join("")}</dl>`
           : ""
       }
-      ${buyControl}
+      ${withGarage(row, buyControl)}
     </section>`;
   }
 
@@ -3878,6 +3886,14 @@ export function mountViewer(options: MountViewerOptions): ViewerController {
     return whereToBuy.button === "both" && buyControl ? `${buyControl} ${find}` : find;
   }
 
+  /** Appends the "In garage" link (options.garageButtons) for a row with a part number. */
+  function withGarage(row: CatalogRow, control: string): string {
+    const url = garageButtons ? garageFindUrl(row.sku ?? "") : null;
+    if (!url) return control;
+    const link = `<a class="find-btn garage-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener" title="${te("garage.tip")}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M3.5 6.5V13.5h9V6.5M6.5 13.5v-4h3v4"/></svg>${te("garage.button")}</a>`;
+    return control ? `${control} ${link}` : link;
+  }
+
   /** "Opens the site. Then press Ctrl+V and Enter" — the keys (or "paste" on a touch screen) the visitor needs on a site without a search link. */
   function pasteHint(): string {
     const touch = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
@@ -4034,7 +4050,7 @@ export function mountViewer(options: MountViewerOptions): ViewerController {
       // "instant" mode: no cart/collection at all — every link opens straight away.
       buyControl = `<a class="buy-btn" href="${escapeHtml(buyUrl)}" target="_blank" rel="noopener noreferrer" title="${directOpenLabel()}">${directOpenLabel()}</a>`;
     }
-    buyControl = withWhereToBuy(r, buyControl);
+    buyControl = withGarage(r, withWhereToBuy(r, buyControl));
     // Buy gets its own column (not appended after Extra's text) — sitting
     // right after variable-length extra text made its on-screen position
     // jump around row to row, and Extra's hover-expand tooltip would flash

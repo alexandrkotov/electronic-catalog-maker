@@ -4,6 +4,7 @@ import pdfFontUrl from "@ecm/shared/assets/fonts/DejaVuSans.ttf?url";
 import {
   VIEWER_LOCALES,
   appLocaleCandidates,
+  garageSwitch,
   mountViewer,
   parseViewGeometry,
   pickLocale,
@@ -71,6 +72,28 @@ function applyPageLocale(l: string) {
 }
 applyPageLocale(locale);
 
+// Tapalog Garage owners turn on "In garage" buttons with ?garage=on (tapalog.com/garage/
+// links to it) and off with ?garage=off; the choice is remembered. Never inside another
+// site's frame. The switch leaves the address bar, so a link shared later doesn't carry it.
+const garageButtons =
+  window.parent === window &&
+  garageSwitch(
+    params,
+    (() => {
+      try {
+        return window.localStorage;
+      } catch {
+        return null;
+      }
+    })(),
+  );
+if (params.has("garage")) {
+  const rest = new URLSearchParams(params);
+  rest.delete("garage");
+  const query = rest.toString();
+  history.replaceState(history.state, "", `${location.pathname}${query ? `?${query}` : ""}${location.hash}`);
+}
+
 mountViewer({
   container: document.getElementById("app")!,
   locale,
@@ -87,6 +110,7 @@ mountViewer({
   updateAddressBar: true,
   wasmUrl,
   exportPdf,
+  garageButtons,
   // Framed in another page (an <iframe> embed): tell that page what the
   // visitor does, the iframe counterpart of the widget's ecm-* DOM events.
   // A notice only — a cancelable event can't be cancelled across frames.

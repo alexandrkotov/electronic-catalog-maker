@@ -873,6 +873,10 @@ td {
   vertical-align: middle;
   cursor: pointer;
 }
+/* "In garage" (garageLink.ts): the same pill, as a link. */
+.garage-btn {
+  text-decoration: none;
+}
 .find-btn svg {
   width: 0.75rem;
   height: 0.75rem;

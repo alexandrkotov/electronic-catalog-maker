@@ -158,6 +158,8 @@
   "copy.value": "Copy value",
   "copy.done": "Copied",
   "wtb.button": "Where to buy",
+  "garage.button": "In garage",
+  "garage.tip": "Find this part in Tapalog Garage",
   "wtb.copy": "Copy number",
   "wtb.close": "Close",
   "wtb.searchBy": "Search by:",
