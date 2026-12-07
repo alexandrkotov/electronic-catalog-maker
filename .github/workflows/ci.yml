@@ -5,6 +5,9 @@ on:
     branches: [main, develop]
   pull_request:
     branches: [main]
+  # "Run workflow" on main redeploys the site in a fresh run: re-running a failed
+  # deploy in the same run finds two "github-pages" artifacts and fails again.
+  workflow_dispatch:
 
 jobs:
   build:
@@ -90,7 +93,7 @@ jobs:
   deploy-pages:
     name: Deploy editor + viewer to GitHub Pages
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     concurrency:
       group: pages
