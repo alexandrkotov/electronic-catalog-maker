@@ -87,6 +87,42 @@ const garageButtons =
       }
     })(),
   );
+// Following one of those links says what it did: a bar at the bottom, until closed.
+function garageNotice(asked: string | null) {
+  if (window.parent !== window || (asked !== "on" && asked !== "off")) return null;
+  const bar = document.createElement("div");
+  bar.className = "garage-notice";
+  bar.setAttribute("role", "status");
+  const render = (l: string) => {
+    const t = viewerTranslator(l);
+    const text = document.createElement("span");
+    text.textContent = t(asked === "on" ? "garage.on" : "garage.off");
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "garage-notice-close";
+    close.textContent = "×";
+    close.title = t("action.close");
+    close.setAttribute("aria-label", t("action.close"));
+    close.onclick = () => bar.remove();
+    const parts: Node[] = [text];
+    if (asked === "on") {
+      const off = document.createElement("button");
+      off.type = "button";
+      off.textContent = t("garage.turnOff");
+      off.onclick = () => {
+        const url = new URL(location.href);
+        url.searchParams.set("garage", "off");
+        location.assign(url);
+      };
+      parts.push(off);
+    }
+    bar.replaceChildren(...parts, close);
+  };
+  render(locale);
+  document.body.append(bar);
+  return render;
+}
+const renderGarageNotice = garageNotice(params.get("garage"));
 if (params.has("garage")) {
   const rest = new URLSearchParams(params);
   rest.delete("garage");
@@ -100,6 +136,7 @@ mountViewer({
   onLocaleChange: (chosen) => {
     saveLocale(chosen);
     applyPageLocale(chosen);
+    renderGarageNotice?.(chosen);
   },
   mode: "full",
   initialSrc: params.get("src") ?? undefined,

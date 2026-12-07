@@ -1,6 +1,6 @@
 // End-to-end test of the "In garage" buttons (packages/shared/src/garageLink.ts) in the
 // standalone viewer: off by default, ?garage=on turns them on and is remembered, the
-// switch leaves the address bar, ?garage=off turns them off.
+// switch leaves the address bar, ?garage=off turns them off; each link says what it did.
 //
 //   pnpm --filter @ecm/viewer build && pnpm --filter @ecm/e2e exec node garage.mjs
 import assert from "node:assert/strict";
@@ -40,9 +40,19 @@ try {
   };
   const buttons = page.locator("a.garage-btn");
 
+  const notice = page.locator(".garage-notice");
   await open();
   assert.equal(await buttons.count(), 0, "no garage buttons by default");
+  assert.equal(await notice.count(), 0, "and no notice");
   say("off by default");
+
+  await page.goto(`${viewerUrl}?garage=on&lang=ru`);
+  await notice.waitFor();
+  assert.match(await notice.textContent(), /Кнопки «В гараже» в этом браузере включены/, "the link says what it did, in the page's language");
+  assert.match(await page.locator(".panel-images .hint").textContent(), /Открой свой каталог: файл \.ecatm \(Открыть каталог…\)/, "the empty viewer says any catalog can be opened");
+  await notice.locator(".garage-notice-close").click();
+  assert.equal(await notice.count(), 0, "the notice closes");
+  say("?garage=on with no catalog: notice + empty-page hint");
 
   await open("&garage=on");
   const first = buttons.first();
@@ -53,11 +63,21 @@ try {
   const sku = (await page.locator("tbody tr").filter({ has: buttons }).first().locator("td").nth(1).textContent()).trim();
   assert.equal(await first.getAttribute("href"), `https://garage.tapalog.com/find#p=${encodeURIComponent(sku)}`, "with the row's part number");
   assert.doesNotMatch(page.url(), /garage=/, "the switch leaves the address bar");
+  assert.match(await notice.textContent(), /“In garage” buttons are on in this browser/);
   say(`?garage=on: ${await buttons.count()} buttons, first for ${sku}`);
 
   await open();
   await buttons.first().waitFor();
   say("remembered without the parameter");
+  assert.equal(await notice.count(), 0, "no notice without the parameter");
+
+  await open("&garage=on");
+  await Promise.all([page.waitForNavigation(), notice.getByRole("button", { name: "Turn off" }).click()]);
+  await page.locator("tbody tr").first().waitFor();
+  await notice.waitFor();
+  assert.match(await notice.textContent(), /“In garage” buttons are off in this browser/, "Turn off turns them off and says so");
+  assert.equal(await buttons.count(), 0);
+  say("the notice's Turn off");
 
   await open("&garage=off");
   assert.equal(await buttons.count(), 0, "?garage=off turns them off");

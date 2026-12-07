@@ -877,6 +877,45 @@ td {
 .garage-btn {
   text-decoration: none;
 }
+/* Says what ?garage=on / ?garage=off just did (main.ts). */
+.garage-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  z-index: 900;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  box-sizing: border-box;
+  padding: 0.75rem 1rem;
+  background: var(--bg-panel);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.garage-notice span {
+  flex: 1 1 16rem;
+}
+.garage-notice button {
+  flex: none;
+  font: inherit;
+  cursor: pointer;
+}
+.garage-notice .garage-notice-close {
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0 0.25rem;
+}
 .find-btn svg {
   width: 0.75rem;
   height: 0.75rem;
