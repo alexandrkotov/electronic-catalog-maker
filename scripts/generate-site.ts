@@ -228,7 +228,8 @@ function sitemap(): string {
   ].join("\n");
 }
 
-const robots = `User-agent: *\nAllow: /\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`;
+// The hidden review pages (garage/review/) carry noindex themselves; their pictures are kept out here.
+const robots = `User-agent: *\nAllow: /\nDisallow: /garage/review/uk/img/\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`;
 
 // --- generate ---
 const check = process.argv.includes("--check");
