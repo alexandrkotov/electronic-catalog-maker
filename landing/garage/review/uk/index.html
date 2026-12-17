@@ -53,6 +53,10 @@
   .foot button { flex: 1; max-width: 360px; }
   pre { white-space: pre-wrap; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 13px; max-height: 50vh; overflow: auto; }
   .msg { font-size: 14px; color: var(--okb); min-height: 1.4em; }
+  .warn { background: #fdecea; border: 2px solid #d93025; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; font-size: 16px; }
+  .warn h2 { font-size: 18px; margin: 0 0 8px; color: #b3261e; }
+  .warn p { margin: 6px 0; }
+  .warn .now { font-weight: 700; color: #b3261e; }
   .hide { display: none !important; }
 </style>
 </head>
@@ -87,8 +91,26 @@ function stats() {
 }
 const secItems = (s) => items.filter((it) => it.s === s);
 
+function warn() {
+  const w = el('div', 'warn');
+  w.append(el('h2', null, '⚠️ Не открывайте эту страницу внутри Telegram'));
+  if (window.TelegramWebviewProxy || /Telegram/i.test(navigator.userAgent)) w.append(el('p', 'now', 'Сейчас страница открыта внутри Telegram. Ваши отметки здесь могут пропасть!'));
+  w.append(
+    el('p', null, 'Внутри Telegram отметки не сохраняются надёжно. Откройте страницу в обычном браузере:'),
+    el('p', null, '📱 Android — откройте в Chrome.'),
+    el('p', null, '🍏 iPhone — откройте в Safari.'),
+    el('p', null, 'Как это сделать: в Telegram нажмите меню вверху справа (⋮ или …) и выберите «Открыть в Chrome» / «Открыть в Safari» (или «Открыть в браузере»).'),
+    el('p', null, 'Или скопируйте ссылку кнопкой ниже, откройте Chrome или Safari и вставьте её в адресную строку.'));
+  const m = el('span', 'ru');
+  w.append(btn('Скопировать ссылку', null, async () => {
+    try { await navigator.clipboard.writeText(location.href); m.textContent = '  Скопировано.'; } catch (e) { m.textContent = '  ' + location.href; }
+  }), m);
+  return w;
+}
+
 function home() {
   app.replaceChildren(); foot.replaceChildren(); window.scrollTo(0, 0);
+  app.append(warn());
   const h = el('details', 'help');
   if (!counts(items).done) h.open = true;
   h.append(el('summary', null, 'Как это работает'));
@@ -99,7 +121,7 @@ function home() {
     '«✓ Всё верно» — если менять ничего не нужно. «✎ Исправить» — откроется поле с текстом: поправьте его и нажмите «Сохранить». Можно добавить комментарий.',
     '{n}, {name}, {path} и т. п. программа заменяет числом, названием, путём к папке. BOX-0004 — номер коробки. Строки «1: / 2–4: / 5+:» — формы для разного числа (1 коробка, 3 коробки, 5 коробок).',
     'Всё сохраняется в этом браузере на этом телефоне, можно проверять в несколько заходов. Кнопка «Продолжить» откроет первую непроверенную строку.',
-    'В конце (или после каждого захода) нажмите «Отправить замечания» и отправьте файл в Telegram. Пожалуйста, не открывайте страницу в режиме инкогнито: там ничего не сохранится.',
+    'В конце (или после каждого захода) нажмите «Отправить замечания» и отправьте файл в Telegram. Не открывайте страницу в режиме инкогнито: там ничего не сохранится.',
   ]) ul.append(el('li', null, t));
   h.append(ul);
   app.append(h);
