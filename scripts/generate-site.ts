@@ -207,7 +207,7 @@ const HTML_PAGES = PAGES.filter((p) => p.endsWith(".html"));
 // Pages that exist in one language only: the hand-written privacy page and the apps themselves.
 const SINGLE_PAGES = ["privacy.html", "editor/", "viewer/", "composer/", "map-composer/"];
 // Tapalog Garage's hand-written pages (landing/garage/): each language its own page.
-const GARAGE_PAGES = ["garage/", "garage/ru/", "garage/es/", "garage/privacy"];
+const GARAGE_PAGES = ["garage/", "garage/ru/", "garage/es/", "garage/uk/", "garage/privacy"];
 
 function sitemap(): string {
   const entries: string[] = [];

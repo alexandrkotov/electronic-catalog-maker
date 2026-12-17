@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+  // Apply the saved (or OS-preferred) theme before first paint, the same key as the rest of the site.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("ecm-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<title>Tapalog Garage: знайдіть будь-яку коробку в гаражі</title>
+<meta name="description" content="Шукайте речі в гаражі, підвалі чи коморі: QR-етикетки на коробках, пошук із телефона, потрібна коробка на плані та в 3D. Дані зберігаються на вашому комп’ютері." />
+<link rel="canonical" href="https://tapalog.com/garage/uk/" />
+<link rel="alternate" hreflang="en" href="https://tapalog.com/garage/" />
+<link rel="alternate" hreflang="ru" href="https://tapalog.com/garage/ru/" />
+<link rel="alternate" hreflang="es" href="https://tapalog.com/garage/es/" />
+<link rel="alternate" hreflang="uk" href="https://tapalog.com/garage/uk/" />
+<link rel="alternate" hreflang="x-default" href="https://tapalog.com/garage/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Tapalog Garage: знайдіть будь-яку коробку в гаражі" />
+<meta property="og:description" content="Шукайте речі в гаражі, підвалі чи коморі: QR-етикетки на коробках, пошук із телефона, потрібна коробка на плані та в 3D. Дані зберігаються на вашому комп’ютері." />
+<meta property="og:url" content="https://tapalog.com/garage/uk/" />
+<meta property="og:image" content="https://tapalog.com/garage/img/uk-preview.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Tapalog Garage: Досить відкривати всі коробки підряд. Пошук «рибальські» показує коробку на стелажі A." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png" />
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #fff; --text: #1a1a1a; --text-2: #444; --muted: #666; --faint: #888;
+    --border: #d0d5dd; --link: #2563eb; --brand: #167786; --brand-text: #fff;
+    --shot-border: #d0d5dd;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #14161b; --text: #e5e7eb; --text-2: #c4c9d2; --muted: #9aa1ac; --faint: #7d8590;
+    --border: #3a3f4b; --link: #60a5fa; --brand: #1f8a9a; --brand-text: #fff;
+    --shot-border: #3a3f4b;
+  }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    max-width: 880px; margin: 2rem auto 4rem; padding: 0 1.5rem;
+    line-height: 1.6; color: var(--text); background: var(--bg);
+  }
+  a { color: var(--link); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .langs a[aria-current] { color: var(--text); font-weight: 600; text-decoration: none; }
+  .theme-toggle {
+    font: inherit; font-size: 0.9rem; color: var(--text); background: var(--bg);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 0.35rem 0.9rem; min-height: 40px; cursor: pointer;
+  }
+  header { margin: 3rem 0 2rem; }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+  .product { font-size: 1.2rem; font-weight: 700; color: var(--text-2); margin: 0 0 0.4rem; }
+  .hero-shot img { max-width: 600px; }
+  .start { border-left: 4px solid var(--brand); padding: 0.1rem 0 0.1rem 1.2rem; margin: 2.5rem 0; }
+  .start h2 { margin-top: 0; }
+  .lead { font-size: 1.2rem; color: var(--text-2); margin: 0 0 1.5rem; max-width: 40em; }
+  .cta {
+    display: inline-block; background: var(--brand); color: var(--brand-text);
+    font-weight: 600; text-decoration: none; padding: 0.75rem 1.4rem; border-radius: 10px;
+  }
+  .cta:hover { filter: brightness(1.1); }
+  .note { color: var(--muted); font-size: 0.95rem; margin: 0.6rem 0 0; }
+  figure { margin: 2rem 0; }
+  figure img {
+    display: block; width: 100%; height: auto; border: 1px solid var(--shot-border);
+    border-radius: 10px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  }
+  figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; }
+  h2 { margin: 3.5rem 0 0.75rem; font-size: 1.5rem; }
+  ol.steps { padding-left: 1.4rem; }
+  ol.steps li { margin: 0.5rem 0; padding-left: 0.3rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .pair figure { margin: 1.5rem 0 0; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } h1 { font-size: 1.9rem; } }
+  ul li { margin: 0.4rem 0; }
+  footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--faint); }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="../../">← Tapalog</a>
+    <span class="langs"><a href="../" lang="en">English</a> · <a href="../ru/" lang="ru">Русский</a> · <a href="../es/" lang="es">Español</a> · <a href="../uk/" lang="uk" aria-current="page">Українська</a></span>
+    <button type="button" class="theme-toggle" id="theme-toggle" data-dark="🌙 Темна" data-light="☀️ Світла"></button>
+  </div>
+
+  <header>
+    <p class="product">Tapalog Garage</p>
+    <h1>Досить відкривати всі коробки підряд.</h1>
+    <p class="lead">Шукайте речі в гаражі, підвалі чи коморі за назвою. Tapalog Garage покаже, у якій вони коробці й де стоїть ця коробка: на плані приміщення та в 3D.</p>
+    <a class="cta" href="https://apps.microsoft.com/detail/9NFG7M9PFNP8?hl=uk-UA">Спробувати безкоштовно 30&nbsp;днів</a>
+    <p class="note">У Microsoft Store · Windows 10 і 11 · Без підписки</p>
+    <p class="note">Після пробного періоду перегляд і пошук залишаються доступними. Одноразова покупка відкриває редагування.</p>
+  </header>
+
+  <figure class="hero-shot"><img src="../img/uk-search.webp" width="984" height="984" alt="Результат пошуку в 3D: стрілка вказує на знайдену коробку на стелажі, а коробку згори позначено «Переставити спочатку»."><figcaption>Пошук → потрібна коробка → її місце на стелажі.</figcaption></figure>
+
+  <section class="start">
+    <h2>Почніть з однієї полиці</h2>
+    <p>Намалюйте один стелаж, наклейте етикетки на кілька коробок, запишіть, що в них лежить, і поставте їх на полицю. Потім знайдіть щось пошуком. Решту приміщення можна додати будь-коли.</p>
+  </section>
+
+  <h2>На телефоні — без застосунку</h2>
+  <p>Телефон відкриває гараж у браузері через Wi-Fi, у тій самій домашній мережі, що й комп’ютер із Windows. Комп’ютер при цьому має бути ввімкнений, а Tapalog Garage — запущений. Підключіть телефон один раз за QR-кодом з екрана комп’ютера, і просто в гаражі шукайте речі, відкривайте коробки й дивіться на стелаж у 3D.</p>
+  <figure><img src="../img/uk-phones.webp" width="1280" height="720" alt="Три екрани телефона: пошук, сторінка коробки й стелаж у 3D." loading="lazy"></figure>
+
+  <h2>Як це працює</h2>
+  <ol class="steps">
+    <li>Надрукуйте QR-етикетки й наклейте їх на коробки.</li>
+    <li>Відскануйте етикетку коробки камерою телефона. Дайте коробці назву, перелічіть, що в ній лежить, і додайте фото.</li>
+    <li>Створіть простий план приміщення й розставте на ньому коробки.</li>
+    <li>Введіть назву речі. Потрібну коробку буде підсвічено на плані й у 3D, і на неї вкаже стрілка. Якщо спочатку треба переставити інші коробки, програма їх позначить.</li>
+  </ol>
+  <div class="pair">
+    <figure><img src="../img/uk-plan.webp" width="1280" height="920" alt="План гаража: стелажі A, B і C, зона на підлозі, ворота, двері й вікно. Знайдену коробку підсвічено." loading="lazy"></figure>
+    <figure><img src="../img/uk-box.webp" width="960" height="1000" alt="Сторінка коробки: фото, де вона стоїть і що в ній лежить." loading="lazy"></figure>
+  </div>
+
+  <h2>Пройдіться гаражем у 3D</h2>
+  <p>Огляньте приміщення згори або пройдіться ним на рівні очей — на комп’ютері й на телефоні.</p>
+  <figure><img src="../img/uk-walk.webp" width="1280" height="920" alt="Гараж у 3D на рівні очей: стелажі з кольоровими коробками, вікно й двері." loading="lazy"></figure>
+
+  <h2>Дані залишаються на вашому комп’ютері</h2>
+  <p>Усе зберігається на вашому комп’ютері з Windows: реєструватися в Tapalog і підключати хмару не потрібно. Телефон з’єднується з комп’ютером через домашню мережу. Інтернет знадобиться лише під час першого підключення телефона за QR-кодом. Раз на день програма зберігає резервну копію у вибрану вами папку. <a href="../privacy">Політика конфіденційності</a> (англійською).</p>
+
+  <h2>Ще</h2>
+  <ul>
+    <li>Пошук враховує різні форми слів. Він знайде потрібну коробку, навіть якщо ви зробили одруківку або забули змінити розкладку. Для читання етикеток підійде USB- або Bluetooth-сканер QR-кодів.</li>
+    <li>У режимі «Працювати з полицею» скануйте коробки по черзі: програма позначить ті, що вже на місці, і поставить на полицю решту.</li>
+    <li>У «Журналі» видно, що змінили, коли й з якого пристрою.</li>
+    <li>На кожній сторінці є покрокові підказки. Інтерфейс українською, англійською, іспанською та російською, розміри в сантиметрах або у футах і дюймах.</li>
+    <li>Користуєтеся каталогами деталей Tapalog? <a href="../../viewer/?garage=on&amp;lang=uk">Увімкніть у них кнопки «У гаражі»</a>: кнопка біля деталі шукає її артикул у вашому гаражі. <a href="../../viewer/?garage=off&amp;lang=uk">Вимкнути</a>.</li>
+  </ul>
+
+  <h2>30 днів безкоштовно</h2>
+  <p>Перші 30 днів усі функції доступні безкоштовно. Після пробного періоду ви й далі зможете переглядати вміст коробок, шукати речі, користуватися планом і 3D та робити резервні копії. Щоб додавати коробки, змінювати їхній вміст або переставляти їх, придбайте повну версію в Microsoft Store. Оплата одноразова.</p>
+  <p><a class="cta" href="https://apps.microsoft.com/detail/9NFG7M9PFNP8?hl=uk-UA">Завантажити з Microsoft Store</a></p>
+
+  <h2>Що потрібно</h2>
+  <ul>
+    <li>Комп’ютер із Windows 10 або 11.</li>
+    <li>Для роботи з телефона: комп’ютер увімкнений, Tapalog Garage запущений, телефон підключений через Wi-Fi до тієї самої домашньої мережі.</li>
+    <li>Для етикеток: принтер і папір формату US Letter або A4 чи аркуші етикеток, сумісні з Avery 5160, 5260 і 15509 (US Letter) або Avery L7160 (A4).</li>
+  </ul>
+
+  <h2>Питання</h2>
+  <p>Пишіть на <a href="mailto:support@tapalog.com">support@tapalog.com</a>.</p>
+
+  <footer>
+    <a href="../privacy">Політика конфіденційності</a> · <a href="../../">Tapalog</a> · © 2026 Alexander Kotov
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById("theme-toggle");
+      function label() { btn.textContent = root.dataset.theme === "dark" ? btn.dataset.light : btn.dataset.dark; }
+      btn.addEventListener("click", function () {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem("ecm-theme", root.dataset.theme); } catch (e) {}
+        label();
+      });
+      label();
+    })();
+  </script>
+</body>
+</html>
