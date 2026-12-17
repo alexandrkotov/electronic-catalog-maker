@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /garage/review/uk/img/
 
 Sitemap: https://tapalog.com/sitemap.xml
